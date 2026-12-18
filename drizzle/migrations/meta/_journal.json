@@ -8,6 +8,13 @@
       "when": 1797586894191,
       "tag": "0000_create_admissions_submission_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797587287411,
+      "tag": "0001_admin_review_of_admissions_submissions",
+      "breakpoints": true
     }
   ]
 }

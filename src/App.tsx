@@ -15,6 +15,8 @@ import Visit from "./pages/Visit";
 import Apply from "./pages/Apply";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import Admin from "./pages/Admin";
+import AdminReturn from "@/components/admin/AdminReturn";
 
 const queryClient = new QueryClient();
 
@@ -23,7 +25,9 @@ const App = () => (
     <TooltipProvider>
       <Sonner />
       <BrowserRouter>
+        <AdminReturn />
         <Routes>
+          <Route path="/admin" element={<Admin />} />
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/the-academy" element={<Academy />} />
