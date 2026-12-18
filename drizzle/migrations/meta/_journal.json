@@ -15,6 +15,13 @@
       "when": 1797587287411,
       "tag": "0001_admin_review_of_admissions_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797587489788,
+      "tag": "0002_tighten_admissions_table_privileges",
+      "breakpoints": true
     }
   ]
 }

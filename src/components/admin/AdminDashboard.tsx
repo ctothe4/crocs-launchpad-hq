@@ -54,10 +54,18 @@ const AdminDashboard = ({ email }: { email: string }) => {
       const search = buildSearchFilter(q);
       if (search) query = query.or(search);
       const { data, error, count } = await query;
+      // Asking for a page past the last one is not a failure: show an empty page and step back below.
+      if (error?.code === "PGRST103") return { rows: [] as SubmissionRow[], count: 0, pastEnd: true };
       if (error) throw error;
-      return { rows: (data ?? []) as unknown as SubmissionRow[], count: count ?? 0 };
+      return { rows: (data ?? []) as unknown as SubmissionRow[], count: count ?? 0, pastEnd: false };
     },
   });
+
+  const pastEnd = list.data?.pastEnd === true && page > 1;
+  useEffect(() => {
+    if (!pastEnd) return;
+    setParams((prev) => { const next = new URLSearchParams(prev); next.delete("page"); return next; }, { replace: true });
+  }, [pastEnd, setParams]);
 
   const rows = list.data?.rows ?? [];
   const total = list.data?.count ?? 0;
