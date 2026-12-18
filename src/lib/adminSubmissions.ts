@@ -4,7 +4,7 @@ export type SubmissionKind = "interest" | "application";
 export const SUBMISSION_STATUSES = ["new", "in_review", "contacted", "completed", "archived"] as const;
 /** Stages an application moves through on the way to enrolment. */
 export const ENROLMENT_STAGES = ["waitlisted", "offer_made", "offer_accepted", "enrolled", "declined", "withdrawn"] as const;
-export const APPLICATION_STATUSES = ["new", "in_review", "contacted", ...ENROLMENT_STAGES, "archived"] as const;
+const APPLICATION_STATUSES = ["new", "in_review", "contacted", ...ENROLMENT_STAGES, "completed", "archived"] as const;
 export type SubmissionStatus = (typeof SUBMISSION_STATUSES)[number] | (typeof ENROLMENT_STAGES)[number];
 
 export const STATUS_LABELS: Record<SubmissionStatus, string> = {
