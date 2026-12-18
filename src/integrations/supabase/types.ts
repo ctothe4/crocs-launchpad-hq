@@ -43,6 +43,7 @@ export type Database = {
           desired_grade: string
           email: string
           entry_year: string
+          fees_sent_at: string | null
           id: string
           is_spam: boolean
           notes: string | null
@@ -66,6 +67,7 @@ export type Database = {
           desired_grade: string
           email: string
           entry_year: string
+          fees_sent_at?: string | null
           id?: string
           is_spam?: boolean
           notes?: string | null
@@ -88,6 +90,7 @@ export type Database = {
           desired_grade?: string
           email?: string
           entry_year?: string
+          fees_sent_at?: string | null
           id?: string
           is_spam?: boolean
           notes?: string | null
@@ -107,6 +110,7 @@ export type Database = {
           created_at: string
           email: string
           entry_year: string
+          fees_sent_at: string | null
           grade_interest: string | null
           id: string
           is_spam: boolean
@@ -124,6 +128,7 @@ export type Database = {
           created_at?: string
           email: string
           entry_year: string
+          fees_sent_at?: string | null
           grade_interest?: string | null
           id?: string
           is_spam?: boolean
@@ -140,6 +145,7 @@ export type Database = {
           created_at?: string
           email?: string
           entry_year?: string
+          fees_sent_at?: string | null
           grade_interest?: string | null
           id?: string
           is_spam?: boolean
@@ -179,6 +185,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admissions_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       claim_admin_access: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {

@@ -9,20 +9,22 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  KIND_LABELS, PAGE_SIZE, STATUS_LABELS, SUBMISSION_STATUSES, TABLES, buildSearchFilter, isStatus, referenceFor,
+  KIND_LABELS, PAGE_SIZE, STATUS_LABELS, TABLES, buildSearchFilter, isStatus, referenceFor, statusesFor,
   type SubmissionKind, type SubmissionStatus,
 } from "@/lib/adminSubmissions";
 import { brand } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import AdminOverview from "./AdminOverview";
 import SubmissionDetail, { type SubmissionRow } from "./SubmissionDetail";
 
 const fmt = (value: string) => new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 const AdminDashboard = ({ email }: { email: string }) => {
   const [params, setParams] = useSearchParams();
+  const overview = params.get("type") === "overview";
   const kind: SubmissionKind = params.get("type") === "application" ? "application" : "interest";
   const rawStatus = params.get("status");
-  const filter: SubmissionStatus | "all" | "spam" = rawStatus === "spam" ? "spam" : isStatus(rawStatus) ? rawStatus : "all";
+  const filter: SubmissionStatus | "all" | "spam" = rawStatus === "spam" ? "spam" : isStatus(rawStatus, kind) ? rawStatus : "all";
   const q = params.get("q") ?? "";
   const page = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
   const [draft, setDraft] = useState(q);
@@ -41,6 +43,7 @@ const AdminDashboard = ({ email }: { email: string }) => {
   const list = useQuery({
     queryKey: ["admin-submissions", kind, filter, q, page],
     placeholderData: keepPreviousData,
+    enabled: !overview,
     queryFn: async () => {
       const from = (page - 1) * PAGE_SIZE;
       let query = supabase
@@ -100,20 +103,30 @@ const AdminDashboard = ({ email }: { email: string }) => {
       <main className="container py-10">
         <h1 className="sr-only">Admissions submissions</h1>
         <div role="tablist" aria-label="Submission type" className="flex flex-wrap gap-2 border-b border-forest/20">
+          <button
+            role="tab"
+            type="button"
+            aria-selected={overview}
+            onClick={() => { setOpenId(null); update({ type: "overview", status: null, q: null }); }}
+            className={cn("px-4 py-3 nav-caps border-b-2 -mb-px transition-colors", overview ? "border-gold text-forest" : "border-transparent text-forest/55 hover:text-forest")}
+          >
+            Overview
+          </button>
           {(Object.keys(KIND_LABELS) as SubmissionKind[]).map((value) => (
             <button
               key={value}
               role="tab"
               type="button"
-              aria-selected={kind === value}
-              onClick={() => { setOpenId(null); update({ type: value === "interest" ? null : value }); }}
-              className={cn("px-4 py-3 nav-caps border-b-2 -mb-px transition-colors", kind === value ? "border-gold text-forest" : "border-transparent text-forest/55 hover:text-forest")}
+              aria-selected={!overview && kind === value}
+              onClick={() => { setOpenId(null); update({ type: value === "interest" ? null : value, status: null }); }}
+              className={cn("px-4 py-3 nav-caps border-b-2 -mb-px transition-colors", !overview && kind === value ? "border-gold text-forest" : "border-transparent text-forest/55 hover:text-forest")}
             >
               {KIND_LABELS[value]}
             </button>
           ))}
         </div>
 
+        {overview ? <AdminOverview /> : (<>
         <div className="mt-6 flex flex-col md:flex-row gap-3 md:items-end">
           <form onSubmit={onSearch} role="search" className="flex flex-1 gap-2">
             <div className="relative flex-1">
@@ -128,7 +141,7 @@ const AdminDashboard = ({ email }: { email: string }) => {
               <SelectTrigger aria-label="Filter by status" className="bg-white"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All statuses</SelectItem>
-                {SUBMISSION_STATUSES.map((value) => <SelectItem key={value} value={value}>{STATUS_LABELS[value]}</SelectItem>)}
+                {statusesFor(kind).map((value) => <SelectItem key={value} value={value}>{STATUS_LABELS[value]}</SelectItem>)}
                 <SelectItem value="spam">Spam</SelectItem>
               </SelectContent>
             </Select>
@@ -171,6 +184,7 @@ const AdminDashboard = ({ email }: { email: string }) => {
                     <TableCell><div className="break-all">{row.email}</div><div className="text-forest/60">{row.phone}</div></TableCell>
                     <TableCell>
                       <Badge variant={row.status === "new" ? "default" : "secondary"}>{STATUS_LABELS[row.status as SubmissionStatus] ?? row.status}</Badge>
+                      {row.fees_sent_at && <div className="mt-1 text-xs text-forest/60 whitespace-nowrap">Fees sent</div>}
                     </TableCell>
                     <TableCell className="text-right">
                       <Button type="button" variant="outline" size="sm" onClick={() => setOpenId(row.id)} aria-label={`Review ${row.student_name}, ${referenceFor(row.id)}`}>Review</Button>
@@ -189,6 +203,7 @@ const AdminDashboard = ({ email }: { email: string }) => {
             <Button type="button" variant="outline" disabled={page >= pages} onClick={() => setParams((prev) => { const next = new URLSearchParams(prev); next.set("page", String(page + 1)); return next; })}>Next</Button>
           </nav>
         )}
+        </>)}
       </main>
 
       <SubmissionDetail kind={kind} row={openRow} onClose={() => setOpenId(null)} />

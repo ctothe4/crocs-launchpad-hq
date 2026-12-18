@@ -22,6 +22,20 @@
       "when": 1797587489788,
       "tag": "0002_tighten_admissions_table_privileges",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797591397654,
+      "tag": "0003_enrolment_stages_fees_tracking_overview",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797591419512,
+      "tag": "0004_admissions_documents_storage_policies",
+      "breakpoints": true
     }
   ]
 }
