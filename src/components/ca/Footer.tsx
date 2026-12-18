@@ -20,6 +20,7 @@ const Footer = () => (
         <nav aria-label="Footer actions" className="md:col-span-2">
           <div className={col}>Actions</div>
           <Link to="/visit" className={lnk}>Visit Crocs</Link>
+          <Link to="/expression-of-interest" className={lnk}>Register Interest</Link>
           <Link to="/apply" className={lnk}>Apply</Link>
           <Link to="/contact" className={lnk}>Contact</Link>
         </nav>

@@ -231,8 +231,9 @@ const Home = () => {
             </Reveal>
           </div>
           <AdmissionsSteps />
-          <Reveal className="mt-16 flex flex-col sm:flex-row gap-3">
+          <Reveal className="mt-16 flex flex-col sm:flex-row flex-wrap gap-3">
             <Btn to="/apply" variant="light">Start Your Application</Btn>
+            <Btn to="/expression-of-interest" variant="secondary">Register Your Interest</Btn>
             <Btn to="/admissions" variant="secondary">Understand Admissions</Btn>
           </Reveal>
         </div>

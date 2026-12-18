@@ -10,6 +10,7 @@ import SportLife from "./pages/SportLife";
 import Character from "./pages/Character";
 import Admissions from "./pages/Admissions";
 import FoundingClass from "./pages/FoundingClass";
+import ExpressionOfInterest from "./pages/ExpressionOfInterest";
 import Visit from "./pages/Visit";
 import Apply from "./pages/Apply";
 import Contact from "./pages/Contact";
@@ -31,6 +32,7 @@ const App = () => (
             <Route path="/character-leadership" element={<Character />} />
             <Route path="/admissions" element={<Admissions />} />
             <Route path="/founding-class-2027" element={<FoundingClass />} />
+            <Route path="/expression-of-interest" element={<ExpressionOfInterest />} />
             <Route path="/visit" element={<Visit />} />
             <Route path="/apply" element={<Apply />} />
             <Route path="/contact" element={<Contact />} />

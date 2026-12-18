@@ -18,7 +18,7 @@ const Admissions = () => {
   return (
     <>
       <PageHero label="Admissions 2027" image={visit} title={<>Your path to <span className="italic text-gold">Crocs.</span></>} intro="Choosing a school is a significant decision. We want the process to be clear from the beginning.">
-        <Reveal delay={320}><div className="mt-10 flex flex-col sm:flex-row gap-3"><Btn to="/apply">Start Your Application</Btn><Btn to="/visit" variant="outline-light">Plan a Visit</Btn></div></Reveal>
+        <Reveal delay={320}><div className="mt-10 flex flex-col sm:flex-row flex-wrap gap-3"><Btn to="/apply">Start Your Application</Btn><Btn to="/expression-of-interest" variant="outline-light">Register Your Interest</Btn><Btn to="/visit" variant="outline-light">Plan a Visit</Btn></div></Reveal>
       </PageHero>
 
       <section className="bg-ivory">

@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797586894191,
+      "tag": "0000_create_admissions_submission_tables",
+      "breakpoints": true
+    }
+  ]
+}
